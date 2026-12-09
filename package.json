@@ -1,0 +1,17 @@
+{
+  "name": "qa-automation-portfolio",
+  "version": "1.0.0",
+  "description": "QA automation portfolio: Playwright E2E, API and security tests, k6 and CI",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test --project=e2e-chromium --project=e2e-firefox --project=e2e-webkit",
+    "test:chromium": "playwright test --project=e2e-chromium",
+    "report": "playwright show-report"
+  },
+  "author": "Sônia Sofia El Khouri",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}
