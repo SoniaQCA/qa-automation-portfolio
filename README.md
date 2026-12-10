@@ -6,6 +6,13 @@ Test automation portfolio by **Sônia Sofia El Khouri**, QA Engineer.
 
 It shows how I approach quality on a real product: risk-based scenarios, maintainable automation (Page Object + fixtures), API contract checks, access-control testing, load testing with service-level goals, and CI on every push.
 
+## How I work
+
+- **[Test strategy](docs/test-strategy.md):** what is tested at each layer, the risk map and what is out of scope on purpose.
+- **[AI-assisted QA](docs/ai-assisted-qa.md):** how I use an AI agent as a testing partner, and the guardrails that keep it accurate.
+- **[Feature QA skill](.claude/skills/feature-qa/SKILL.md):** the workflow packaged as a reusable agent skill, from reading the ticket to the verdict.
+- **[Sample QA report](docs/reports/serverest-access-control.md):** access-control review of the ServeRest API, with 3 findings.
+
 ## What is covered
 
 | Layer | Target | Tests |
@@ -90,5 +97,11 @@ tests/e2e/      E2E specs, one file per feature
 tests/api/      API specs, one file per resource
 tests/security/ Access-control checks and documented findings
 load/           k6 load test
+docs/           Test strategy, AI-assisted QA, sample QA report
+.claude/skills/ Agent skill for AI-assisted feature QA
 .github/        CI: E2E (3 browsers), API + security, and load jobs in parallel
 ```
+
+## Contact
+
+Sônia Sofia El Khouri · [LinkedIn](https://www.linkedin.com/in/sonia-sofia-el-khouri-40738363/)
