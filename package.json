@@ -6,12 +6,16 @@
     "test": "playwright test",
     "test:e2e": "playwright test --project=e2e-chromium --project=e2e-firefox --project=e2e-webkit",
     "test:chromium": "playwright test --project=e2e-chromium",
+    "test:api": "playwright test --project=api --project=security",
+    "test:load": "k6 run load/serverest.k6.js",
+    "api:start": "serverest --porta 3333 --nodoc",
     "report": "playwright show-report"
   },
   "author": "Sônia Sofia El Khouri",
   "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.52.0"
+    "@playwright/test": "^1.52.0",
+    "serverest": "^3.8.0"
   }
 }

@@ -31,3 +31,49 @@ jobs:
           name: playwright-report-${{ matrix.browser }}
           path: playwright-report/
           retention-days: 14
+
+  api:
+    name: API + security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Playwright starts a local ServeRest (see webServer in playwright.config.js).
+      - run: npx playwright test --project=api --project=security
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: playwright-report-api
+          path: playwright-report/
+          retention-days: 14
+
+  load:
+    name: Load (k6)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Start local ServeRest
+        run: |
+          npx serverest --porta 3333 --nodoc &
+          for i in $(seq 1 30); do curl -sf http://localhost:3333/produtos > /dev/null && exit 0; sleep 1; done
+          echo "ServeRest did not start" && exit 1
+      - uses: grafana/setup-k6-action@v1
+      - name: Run k6
+        run: k6 run --summary-export=k6-summary.json load/serverest.k6.js
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: k6-summary
+          path: k6-summary.json
+          retention-days: 14
